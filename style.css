@@ -1,0 +1,131 @@
+:root {
+  --primary-color: #1E90FF;      /* 초기 접속 BUSAN 진한 파랑 */
+  --shadow-color: rgba(30,144,255,0.7);
+  --border-color: #1E90FF;
+}
+
+/* 전체 body */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #2b0000, #000000 70%);
+  font-family: 'Arial', sans-serif;
+  color: white;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 배경 글리터 레이어 */
+.background-layer {
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+.background-layer .glitter {
+  position:absolute;
+  width:1px; height:1px;
+  background:white;
+  border-radius:50%;
+  opacity:0.8;
+  animation: glitterAnim 2s infinite;
+}
+@keyframes glitterAnim {
+  0%{transform:translate(0,0);opacity:0.6;}
+  50%{transform:translate(2px,-2px);opacity:1;}
+  100%{transform:translate(0,0);opacity:0.6;}
+}
+
+/* 큰 상자 */
+.container {
+  text-align: center;
+  background: #1a0000;
+  padding: 50px;
+  border-radius: 25px;
+  border: 2px solid var(--border-color);
+  box-shadow: 0 0 50px var(--shadow-color);
+  position: relative;
+  z-index: 1;
+}
+
+/* 인사말 */
+h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+  color: var(--primary-color);
+  text-shadow: 0 0 10px var(--primary-color);
+  animation: neonFlicker 2s infinite, glitch 1.5s infinite;
+}
+
+/* 시간 */
+#timeDisplay {
+  font-size: 22px;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+/* 작은 상자 - 날씨 + AQI 아이콘 */
+.weather-box {
+  background: rgba(26,0,0,0.6);
+  padding: 15px 25px;
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 18px;
+  color: white;
+}
+
+/* AQI 아이콘 - 원래 색상 */
+.weather-box .aqi-icon {
+  font-size: 24px;
+  color: inherit;
+  opacity:1;
+}
+
+/* 버튼 */
+button {
+  padding: 12px 25px;
+  margin: 8px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--primary-color);
+  color: white;
+  transition: 0.3s;
+  position: relative;
+}
+button:hover { box-shadow: 0 0 15px var(--shadow-color); }
+button:active { transform: scale(0.95); box-shadow: 0 0 25px var(--shadow-color); }
+
+/* 네온 깜빡임 */
+@keyframes neonFlicker {
+  0% { opacity: 1; text-shadow: 0 0 10px var(--primary-color); }
+  50% { opacity: 0.85; text-shadow: 0 0 20px var(--primary-color); }
+  100% { opacity: 1; text-shadow: 0 0 10px var(--primary-color); }
+}
+
+/* 글리치 */
+@keyframes glitch {
+  0% { transform: translate(0px,0px) skew(0deg); }
+  20% { transform: translate(-1px,1px) skew(-1deg); }
+  40% { transform: translate(1px,-1px) skew(1deg); }
+  60% { transform: translate(-1px,0px) skew(0deg); }
+  80% { transform: translate(1px,1px) skew(-1deg); }
+  100% { transform: translate(0px,0px) skew(0deg); }
+}
+
+/* 연기 효과 */
+@keyframes smokeFade {
+  0% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.smoke { animation: smokeFade 0.4s ease; }
